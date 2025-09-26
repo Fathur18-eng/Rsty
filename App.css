@@ -1,0 +1,667 @@
+/* 1. Reset & Font */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: #0d0d1a;
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* 2. Wrapper utama */
+.wrap {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+}
+
+/* 3. Partikel koin background */
+.coins {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.coin {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f9d423, #ff4e50);
+  box-shadow: 0 0 10px #ff4e50, 0 0 20px #f9d423;
+  top: calc(100% + 40px);
+  left: calc(var(--i) * 4%);
+  animation: float 14s linear infinite;
+  animation-delay: calc(var(--i) * -0.6s);
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-120vh) rotate(720deg);
+  }
+}
+
+/* 4. Sections umum */
+section {
+  width: 100%;
+  padding: 5rem 2rem;
+  position: relative;
+  z-index: 1;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(to right, #ff4e50, #f9d423);
+  margin: 0.5rem auto;
+  border-radius: 2px;
+}
+
+/* 5. Hero Section */
+.hero {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1rem;
+  position: relative;
+  z-index: 1;
+  background: radial-gradient(circle at center, rgba(13, 13, 26, 0.8) 0%, rgba(13, 13, 26, 0.9) 100%);
+}
+
+.glitch {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  position: relative;
+  color: #fff;
+  letter-spacing: 0.05em;
+  margin-bottom: 1rem;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  animation: glitch-1 0.4s infinite;
+  color: #0ff;
+  z-index: -1;
+}
+
+.glitch::after {
+  animation: glitch-2 0.4s infinite;
+  color: #f0f;
+  z-index: -2;
+}
+
+@keyframes glitch-1 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 2px); }
+  40% { clip-path: inset(50% 0 20% 0); transform: translate(3px, -2px); }
+  60% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 1px); }
+  80% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -1px); }
+}
+
+@keyframes glitch-2 {
+  0%, 100% { clip-path: inset(0 0 0 0); transform: translate(0); }
+  20% { clip-path: inset(80% 0 5% 0); transform: translate(2px, -1px); }
+  40% { clip-path: inset(10% 0 80% 0); transform: translate(-2px, 1px); }
+  60% { clip-path: inset(50% 0 20% 0); transform: translate(3px, -2px); }
+  80% { clip-path: inset(20% 0 60% 0); transform: translate(-3px, 2px); }
+}
+
+.tagline {
+  margin: 0.5rem 0 2rem;
+  font-size: 1.3rem;
+  color: #c7c7ff;
+  max-width: 600px;
+}
+
+/* 6. Stats */
+.stats {
+  display: flex;
+  gap: 2.5rem;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.stats > div {
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  animation: pulse 2s infinite alternate;
+}
+
+.stats span {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: #f9d423;
+}
+
+.stats small {
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* 7. Tombol */
+.actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.cta,
+.ghost {
+  padding: 0.9rem 2rem;
+  border-radius: 30px;
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.cta {
+  background: linear-gradient(45deg, #ff4e50, #f9d423);
+  color: #000;
+  animation: pulse 1.8s infinite;
+}
+
+.ghost {
+  background: transparent;
+  color: #fff;
+  border: 2px solid #c7c7ff;
+}
+
+.cta:hover,
+.ghost:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(249, 212, 35, 0.6); }
+  70% { box-shadow: 0 0 0 12px rgba(249, 212, 35, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(249, 212, 35, 0); }
+}
+
+/* 8. About Section */
+.about {
+  background: rgba(20, 20, 40, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.about-content {
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text {
+  font-size: 1.1rem;
+  line-height: 1.8;
+}
+
+.about-text p {
+  margin-bottom: 1.5rem;
+}
+
+.about-image {
+  text-align: center;
+  animation: floatUpDown 3s infinite alternate;
+}
+
+.image-placeholder {
+  width: 100%;
+  height: 300px;
+  background: linear-gradient(45deg, #ff4e50, #f9d423);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  color: #000;
+  font-weight: bold;
+}
+
+@keyframes floatUpDown {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-20px); }
+}
+
+/* 9. Features Section */
+.features {
+  background: rgba(13, 13, 26, 0.9);
+  text-align: center;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #f9d423;
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+/* 10. Roadmap Section */
+.roadmap {
+  background: rgba(20, 20, 40, 0.7);
+  text-align: center;
+}
+
+.timeline {
+  max-width: 1000px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(to bottom, #ff4e50, #f9d423);
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  width: 50%;
+  padding: 2rem;
+  position: relative;
+  animation: fadeIn 1s ease-out;
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  text-align: right;
+  padding-right: 3rem;
+}
+
+.timeline-item:nth-child(even) {
+  left: 50%;
+  text-align: left;
+  padding-left: 3rem;
+}
+
+.timeline-item::after {
+  content: '';
+  position: absolute;
+  top: 2rem;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #f9d423;
+  box-shadow: 0 0 10px #f9d423;
+}
+
+.timeline-item:nth-child(odd)::after {
+  right: -10px;
+}
+
+.timeline-item:nth-child(even)::after {
+  left: -10px;
+}
+
+.timeline-content {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.timeline-content h3 {
+  color: #f9d423;
+  margin-bottom: 0.5rem;
+}
+
+/* 11. Tokenomics Section */
+.tokenomics {
+  background: rgba(13, 13, 26, 0.9);
+  text-align: center;
+}
+
+.tokenomics-content {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.chart-container {
+  position: relative;
+  height: 300px;
+}
+
+.token-details {
+  text-align: left;
+}
+
+.token-item {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+  animation: slideInRight 1s ease-out;
+}
+
+.token-item h4 {
+  color: #f9d423;
+  margin-bottom: 0.5rem;
+}
+
+/* 12. Team Section */
+.team {
+  background: rgba(20, 20, 40, 0.7);
+  text-align: center;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.team-member {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  transition: transform 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.team-member:hover {
+  transform: translateY(-10px);
+}
+
+.member-photo {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto 1rem;
+  background: linear-gradient(45deg, #ff4e50, #f9d423);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #000;
+}
+
+.member-role {
+  color: #c7c7ff;
+  margin-bottom: 1rem;
+}
+
+/* 13. FAQ Section */
+.faq {
+  background: rgba(13, 13, 26, 0.9);
+  text-align: center;
+}
+
+.faq-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.faq-question {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1.5rem;
+  border-radius: 10px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background 0.3s;
+  backdrop-filter: blur(10px);
+}
+
+.faq-question:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.faq-answer {
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 0 0 10px 10px;
+  display: none;
+}
+
+.faq-item.active .faq-answer {
+  display: block;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.faq-toggle {
+  font-size: 1.5rem;
+  transition: transform 0.3s;
+}
+
+.faq-item.active .faq-toggle {
+  transform: rotate(45deg);
+}
+
+/* 14. Footer */
+footer {
+  width: 100%;
+  background: rgba(10, 10, 20, 0.95);
+  padding: 3rem 2rem;
+  text-align: center;
+  z-index: 1;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.footer-logo {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+  color: #f9d423;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  color: #c7c7ff;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #f9d423;
+}
+
+.copyright {
+  margin-top: 2rem;
+  font-size: 0.9rem;
+  opacity: 0.7;
+}
+
+/* 15. Scroll to top button */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 50px;
+  height: 50px;
+  background: linear-gradient(45deg, #ff4e50, #f9d423);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  z-index: 1000;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border: none;
+  color: #000;
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+}
+
+.scroll-top:hover {
+  transform: translateY(-5px);
+}
+
+/* 16. Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(50px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* 17. Responsif */
+@media (max-width: 768px) {
+  section {
+    padding: 3rem 1rem;
+  }
+  
+  .section-title {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+  }
+  
+  .about-content, .tokenomics-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .timeline::before {
+    left: 20px;
+  }
+  
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    text-align: left !important;
+    padding-left: 3rem !important;
+    padding-right: 1rem !important;
+  }
+  
+  .timeline-item::after {
+    left: 10px !important;
+  }
+  
+  .stats {
+    gap: 1rem;
+  }
+  
+  .actions {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .tagline {
+    font-size: 1.1rem;
+  }
+  
+  .image-placeholder {
+    height: 200px;
+    font-size: 3rem;
+  }
+  
+  .about-image {
+    order: -1;
+  }
+}
